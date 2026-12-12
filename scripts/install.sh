@@ -56,7 +56,7 @@ if [ ! -x "$dir/$exe" ]; then
 
     mkdir -p "$work/content"
     if [ "$ext" = zip ]; then
-        unzip -q "$work/$archive" -d "$work/content"
+        "$(posix "$SYSTEMROOT")/System32/tar.exe" -xf "$(native "$work/$archive")" -C "$(native "$work/content")"
     else
         tar -xzf "$work/$archive" -C "$work/content"
     fi
